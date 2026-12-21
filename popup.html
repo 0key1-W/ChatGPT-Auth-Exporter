@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatGPT Auth Exporter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <img class="logo" src="icon.png" alt="">
+      <div class="brand">
+        <div class="brand-title">ChatGPT Auth Exporter</div>
+        <div class="brand-sub">导出会话凭证 · 用于 Codex 登录</div>
+      </div>
+    </header>
+
+    <div id="status" class="status" data-type="loading">
+      <div class="status-spinner"></div>
+      <div class="status-title">正在读取会话…</div>
+      <div class="status-desc">请保持浏览器已登录 chatgpt.com</div>
+      <button id="loginBtn" class="btn btn-ghost hidden">前往登录</button>
+    </div>
+
+    <div id="account" class="account hidden">
+      <div class="account-row">
+        <img id="avatar" class="avatar" alt="">
+        <div class="account-meta">
+          <div id="email" class="email"></div>
+          <div id="plan" class="plan"></div>
+        </div>
+        <button id="refreshBtn" class="icon-btn" title="重新读取">&#x21bb;</button>
+      </div>
+      <div class="countdown-row">
+        <span>Token 有效期</span>
+        <span id="countdown" class="countdown">--</span>
+      </div>
+    </div>
+
+    <button id="exportBtn" class="btn btn-primary hidden">导出 auth.json</button>
+
+    <div class="steps">
+      <div class="steps-title">使用方法</div>
+      <ol>
+        <li>浏览器已登录 chatgpt.com</li>
+        <li>点「导出」下载 auth.json</li>
+        <li>把文件放到 Codex 配置目录</li>
+      </ol>
+      <div class="path">Windows: <code>%USERPROFILE%\.codex\auth.json</code></div>
+      <div class="path">macOS/Linux: <code>~/.codex/auth.json</code></div>
+      <div class="privacy">纯本地处理 · 凭证不上传任何服务器<br>覆盖前请先备份原文件，改完需完全重启 Codex</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
